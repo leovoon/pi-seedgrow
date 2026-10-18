@@ -8,21 +8,27 @@ While the agent works, the indicator cycles through 10 hand-built animation fram
 the seed is buried, peeks out, cracks, sprouts, grows leaves — then sways in the
 wind until the turn finishes.
 
-Frames: `U+E900–U+E909` (Unicode Private Use Area) from `seedgrow.ttf`,
+Frames: `U+E910–U+E919` (Unicode Private Use Area) from `seedgrow.ttf`,
 a 3.4 KB TrueType icon font built **from raw bytes in pure Python** — no font editor.
+
+> **Changed in 1.1.0:** the frames moved from `U+E900–U+E909` to `U+E910–U+E919`.
+> The old range collided with [pi-runcat](https://github.com/FredySandoval/pi-runcat)
+> (`U+E900–U+E904`), so SeedGrow borrowed the cat's glyphs and left boxes for the rest.
+> Both can now run side by side. Upgrading means updating **the font, the extension,
+> and your Ghostty `font-codepoint-map`** — all three.
 
 | frame | stage |
 |---|---|
-| U+E900 | buried seed |
-| U+E901 | peeking |
-| U+E902 | cracked |
-| U+E903 | tip out |
-| U+E904 | bare shoot |
-| U+E905 | leaf buds |
-| U+E906 | leaves opening |
-| U+E907 | full sprout |
-| U+E908 | sway left |
-| U+E909 | sway right |
+| U+E910 | buried seed |
+| U+E911 | peeking |
+| U+E912 | cracked |
+| U+E913 | tip out |
+| U+E914 | bare shoot |
+| U+E915 | leaf buds |
+| U+E916 | leaves opening |
+| U+E917 | full sprout |
+| U+E918 | sway left |
+| U+E919 | sway right |
 
 Inspired by [pi-runcat](https://github.com/FredySandoval/pi-runcat) 🐱
 
@@ -51,11 +57,11 @@ Point the Private Use Area codepoints at the font family ("SeedGrow") in
 `~/.config/ghostty/config`:
 
 ```
-font-codepoint-map = U+E900-U+E909=SeedGrow
+font-codepoint-map = U+E910-U+E919=SeedGrow
 ```
 
-(If you use pi-runcat alongside, note both fonts claim U+E900–E904 — give
-SeedGrow the range and disable one of the two extensions.)
+This range sits deliberately outside pi-runcat's `U+E900–U+E904`, so the sprout and
+the cat can both animate without stealing each other's glyphs.
 
 ### 3. Install the extension
 

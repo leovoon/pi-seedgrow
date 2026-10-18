@@ -1,6 +1,6 @@
 {
   "name": "pi-seedgrow",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A seed grows into a sprout 🌱 in your Pi working indicator. Hand-built TrueType icon font, 10 frames, pure Python.",
   "type": "module",
   "license": "0BSD",
