@@ -1,7 +1,7 @@
 {
   "name": "pi-seedgrow",
-  "version": "1.1.0",
-  "description": "A seed grows into a sprout 🌱 in your Pi working indicator. Hand-built TrueType icon font, 10 frames, pure Python.",
+  "version": "1.2.0",
+  "description": "A seed grows into a sprout 🌱 in your Pi working indicator, on upstream pi and pi-rust. Hand-built TrueType icon font, 10 frames.",
   "type": "module",
   "license": "0BSD",
   "repository": {
@@ -16,10 +16,16 @@
     "pi",
     "pi-package",
     "pi-extension",
+    "pi-rust",
     "seedgrow",
     "runcat",
     "working-indicator"
   ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/seedgrow.test.ts",
+    "smoke": "node scripts/smoke.mjs"
+  },
   "files": [
     "pi-seedgrow.ts",
     "seedgrow.ttf",
@@ -32,5 +38,10 @@
     "extensions": [
       "./pi-seedgrow.ts"
     ]
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.10.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
   }
 }

@@ -2,7 +2,12 @@
 
 <p align="center"><img src="frames.svg" width="640" alt="the 10 growth frames" /></p>
 
-A seed that grows into a sprout 🌱 for your [Pi](https://github.com/badlogic/pi-mono) loading bar.
+A seed that grows into a sprout 🌱 for your [Pi](https://github.com/earendil-works/pi) loading bar.
+
+Runs on upstream Pi and on [pi-rust](https://github.com/yannelli/pi-rust), the drop-in
+Rust port that reads the same `~/.pi/agent` setup. The extension uses only the
+extension API both runtimes share; where a runtime has no working indicator it
+stays a no-op instead of failing the session.
 
 While the agent works, the indicator cycles through 10 hand-built animation frames:
 the seed is buried, peeks out, cracks, sprouts, grows leaves — then sways in the
@@ -81,6 +86,19 @@ pi install git:github.com/leovoon/pi-seedgrow
 pi remove npm:pi-seedgrow
 rm ~/Library/Fonts/seedgrow.ttf   # macOS
 ```
+
+## Development
+
+```bash
+npm install
+npm run typecheck   # against the current @earendil-works/pi-coding-agent types
+npm test            # extension behavior (node:test)
+npm run smoke -- ./node_modules/.bin/pi /path/to/pi   # load it in real pi binaries
+```
+
+The smoke test starts each binary in RPC mode with an isolated config directory
+and fails if the extension does not load. Pass the upstream `pi` and the pi-rust
+`pi` to check both.
 
 ## License
 

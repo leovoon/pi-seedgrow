@@ -29,7 +29,12 @@ const SEEDGROW_INDICATOR: WorkingIndicatorOptions = {
 };
 
 function applySeedGrowIndicator(ctx: ExtensionContext) {
+  // Print and JSON modes have no UI; RPC mode has one and treats the indicator
+  // as a no-op, which is fine.
   if (!ctx.hasUI) return;
+  // pi-rust and older pi builds may not implement the working indicator. Stay a
+  // no-op there instead of failing the session.
+  if (typeof ctx.ui.setWorkingIndicator !== "function") return;
   ctx.ui.setWorkingIndicator(SEEDGROW_INDICATOR);
 }
 
