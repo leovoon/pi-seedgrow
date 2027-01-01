@@ -1,4 +1,4 @@
-# pi-seedgrow
+# <img src="icon.svg" width="40" height="40" align="absmiddle" alt="" /> pi-seedgrow
 
 <p align="center"><img src="frames.svg" width="640" alt="the 10 growth frames" /></p>
 
